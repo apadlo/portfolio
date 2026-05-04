@@ -84,12 +84,6 @@ See [Branch Protection Guidelines](.github/BRANCH_PROTECTION.md) for more detail
 
 Contributions are welcome! Please see our [Contributing Guidelines](.github/CONTRIBUTING.md) for details on how to get started.
 
-## 📫 Contact
-
-**Andrzej Padło**
-- LinkedIn: [andrzejpadlo](https://www.linkedin.com/in/andrzejpadlo/)
-- Email: apadlo@hotmail.com
-
 ## 📝 License
 
 This project is open source and available for personal and educational use.
