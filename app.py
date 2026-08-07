@@ -45,7 +45,7 @@ PROJECTS = {
         "https://smart-scrapper.streamlit.app/"
     ),
     "🏆 Python AI Agent – Generates notes based on received prompt, built with FastAPI, LangChain, OpenAI": (
-        "https://github.com/apadlo/python-ai-agent"
+        "https://deploy-ai-agent-tau.vercel.app/"
     ),
 }
 
