@@ -14,9 +14,10 @@ PAGE_TITLE = "Digital CV | Andrzej Padło"
 PAGE_ICON = ":wave:"
 NAME = "Andrzej Padło"
 DESCRIPTION = """
-Test Development Engineer with extensive experience in backend/API and mobile 
-network protocol testing, test automation, and web application development. Skilled in Python, AWS, SQL, GraphQL, and 
-modern test frameworks. Experienced in healthcare and telecom domains, with a strong record of collaboration and 
+Test Development Engineer with extensive experience in backend/API and mobile
+network protocol testing, test automation, and web application development.
+Skilled in Python, AWS, SQL, GraphQL, and modern test frameworks.
+Experienced in healthcare and telecom domains, with a strong record of collaboration and
 continuous learning.
 """
 SOCIAL_MEDIA = {
@@ -45,7 +46,7 @@ PROJECTS = {
         "https://smart-scrapper.streamlit.app/"
     ),
     "🏆 Python AI Agent – Generates notes based on received prompt, built with FastAPI, LangChain, OpenAI": (
-        "https://github.com/apadlo/python-ai-agent"
+        "https://deploy-ai-agent-tau.vercel.app/"
     ),
 }
 
@@ -85,9 +86,11 @@ with col2:
 st.write("\n")
 st.subheader("Experience & Qulifications")
 st.write("""
-- ✔️ Over 15 years of experience in software testing and test automation, with a focus on backend/API and mobile network protocols
+- ✔️ Over 15 years of experience in software testing and test automation,
+  with a focus on backend/API and mobile network protocols
 - ✔️ Strong hands-on experience in Python (pytest, BDD), SQL, AWS, GraphQL, MongoDB, Gitlab, Linux
-- ✔️ Proven track record in designing, implementing, and maintaining automated test frameworks for backend APIs and mobile devices
+- ✔️ Proven track record in designing, implementing, and maintaining
+  automated test frameworks for backend APIs and mobile devices
 - ✔️ Experience in healthcare and telecom industries, collaborating with cross-functional teams and reporting bugs
 - ✔️ ISTQB Foundation certified, with continuous upskilling in Python, Django, and modern testing tools
     """)
@@ -120,14 +123,16 @@ st.write("---")
 st.write("🚧", "**Test Development Engineer | Sii Poland**")
 st.write("03/2023 - Present")
 st.write("""
-- Built and maintained automated test frameworks using Python and pytest, applying OOP principles for scalability and reuse.
+- Built and maintained automated test frameworks using Python and pytest,
+  applying OOP principles for scalability and reuse.
 - Delivered comprehensive REST and GraphQL API testing using requests, Postman, and cURL.
 - Implemented Allure Reports to provide clear, actionable test results and improve defect visibility.
 - Created data-driven tests with Pandas to validate complex datasets and test outcomes.
 - Automated UI regression tests using Playwright / Selenium / Splinter, following the Page Object Model (POM).
 - Integrated automated tests into GitLab CI/CD pipelines, including secure secrets management.
 - Supported cloud and containerized environments using AWS (RDS, S3, EKS), Docker, and basic Kubernetes concepts.
-- Worked with PostgreSQL, GraphQL, MongoDB, Snowflake, and Linux environments, using Bash scripting to automate test and CI/CD tasks
+- Worked with PostgreSQL, GraphQL, MongoDB, Snowflake, and Linux environments,
+  using Bash scripting to automate test and CI/CD tasks
     """)
 
 # --- JOB 2
@@ -135,7 +140,8 @@ st.write("\n")
 st.write("🚧", "**Senior Protocol Test Engineer | Samsung Electronics Polska**")
 st.write("03/2017 - 03/2023")
 st.write("""
-- Developed and maintained automated test cases for mobile network protocol tests on Android devices (Python, Git, Jira, Linux, Android Comms Test Suite)
+- Developed and maintained automated test cases for mobile network protocol tests
+  on Android devices (Python, Git, Jira, Linux, Android Comms Test Suite)
 - Backend development of CRUD web application for test management (Python, Django, Jira, Git, Bitbucket)
 - Manual testing of Android mobile phones, tablets, and wearables
 - NAS protocol testing in mobile and stationary NR/LTE/WCDMA/GSM environments
