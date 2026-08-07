@@ -13,14 +13,12 @@ profile_pic = current_dir / "assets" / "profile-pic.png"
 PAGE_TITLE = "Digital CV | Andrzej Padło"
 PAGE_ICON = ":wave:"
 NAME = "Andrzej Padło"
-DESCRIPTION = (
-    """
+DESCRIPTION = """
 Test Development Engineer with extensive experience in backend/API and mobile 
 network protocol testing, test automation, and web application development. Skilled in Python, AWS, SQL, GraphQL, and 
 modern test frameworks. Experienced in healthcare and telecom domains, with a strong record of collaboration and 
 continuous learning.
 """
-)
 SOCIAL_MEDIA = {
     "LinkedIn": "https://www.linkedin.com/in/andrzejpadlo/",
 }
@@ -40,15 +38,15 @@ PROJECTS = {
     "🏆 Pytest support for Django project backend tests - Simple ToDoWoo web app with user login and to-do lists": (
         "https://github.com/apadlo/todos?tab=readme-ov-file#test-configuration"
     ),
-    # "🏆 ChatGPT-like Clone – Interactive web app simulating conversational AI, built with Streamlit and Python": (
-    #     "https://bielik.streamlit.app/"
-    # ),
-    # "🏆 AI-Powered Web Scraper – Streamlit app for automated web data extraction using Python and AI agent": (
-    #     "https://smart-scrapper.streamlit.app/"
-    # ),
-    # "🏆 Python AI Agent – Generates notes based on received prompt, built with FastAPI, LangChain, OpenAI": (
-    #     "https://github.com/apadlo/python-ai-agent"
-    # ),
+    "🏆 ChatGPT-like Clone – Interactive web app simulating conversational AI, built with Streamlit and Python": (
+        "https://bielik.streamlit.app/"
+    ),
+    "🏆 AI-Powered Web Scraper – Streamlit app for automated web data extraction using Python and AI agent": (
+        "https://smart-scrapper.streamlit.app/"
+    ),
+    "🏆 Python AI Agent – Generates notes based on received prompt, built with FastAPI, LangChain, OpenAI": (
+        "https://github.com/apadlo/python-ai-agent"
+    ),
 }
 
 st.set_page_config(page_title=PAGE_TITLE, page_icon=PAGE_ICON)
@@ -79,57 +77,49 @@ with col2:
     if contact_button:
         st.markdown(
             '<meta http-equiv="refresh" content="0; url=mailto:apadlo@hotmail.com">',
-            unsafe_allow_html=True
+            unsafe_allow_html=True,
         )
-    st.link_button(
-        "🔗 Visit my LinkedIn",
-        SOCIAL_MEDIA["LinkedIn"]
-    )
+    st.link_button("🔗 Visit my LinkedIn", SOCIAL_MEDIA["LinkedIn"])
 
 # --- EXPERIENCE & QUALIFICATIONS ---
-st.write('\n')
+st.write("\n")
 st.subheader("Experience & Qulifications")
-st.write(
-    """
+st.write("""
 - ✔️ Over 15 years of experience in software testing and test automation, with a focus on backend/API and mobile network protocols
 - ✔️ Strong hands-on experience in Python (pytest, BDD), SQL, AWS, GraphQL, MongoDB, Gitlab, Linux
 - ✔️ Proven track record in designing, implementing, and maintaining automated test frameworks for backend APIs and mobile devices
 - ✔️ Experience in healthcare and telecom industries, collaborating with cross-functional teams and reporting bugs
 - ✔️ ISTQB Foundation certified, with continuous upskilling in Python, Django, and modern testing tools
-    """
-)
+    """)
 
 # --- SKILLS ---
-st.write('\n')
+st.write("\n")
 st.subheader("Skills")
-st.write(
-    """
+st.write("""
 - 🧑‍💻 Programming & Automation: Python (pytest, BDD, Selenium, Playwright), SQL, Django, Bash
 - ☁️ Cloud & Tools: AWS, Gitlab, Linux, Jira, Bitbucket, Allure, Postman
 - 🗄️ Databases: MongoDB, PostgreSQL, MySQL
 - 🔗 APIs: REST, GraphQL, CLI testing
 - 📱 Mobile & Protocols: Android Comms Test Suite, NAS, IMS (VoLTE, VoWiFi, RCS), 5G NR, 4G LTE, WCDMA, GSM
 - 🏥 Domain: Healthcare IT, Pharma, Telecom
-    """
-)
+    """)
 
 # --- Projects & Accomplishments ---
-st.write('\n')
+st.write("\n")
 st.subheader("Sample Projects & Accomplishments")
 st.write("---")
 for project, link in PROJECTS.items():
     st.write(f"[{project}]({link})")
 
 # --- WORK HISTORY ---
-st.write('\n')
+st.write("\n")
 st.subheader("Work History")
 st.write("---")
 
 # --- JOB 1
 st.write("🚧", "**Test Development Engineer | Sii Poland**")
 st.write("03/2023 - Present")
-st.write(
-    """
+st.write("""
 - Built and maintained automated test frameworks using Python and pytest, applying OOP principles for scalability and reuse.
 - Delivered comprehensive REST and GraphQL API testing using requests, Postman, and cURL.
 - Implemented Allure Reports to provide clear, actionable test results and improve defect visibility.
@@ -138,59 +128,50 @@ st.write(
 - Integrated automated tests into GitLab CI/CD pipelines, including secure secrets management.
 - Supported cloud and containerized environments using AWS (RDS, S3, EKS), Docker, and basic Kubernetes concepts.
 - Worked with PostgreSQL, GraphQL, MongoDB, Snowflake, and Linux environments, using Bash scripting to automate test and CI/CD tasks
-    """
-)
+    """)
 
 # --- JOB 2
-st.write('\n')
+st.write("\n")
 st.write("🚧", "**Senior Protocol Test Engineer | Samsung Electronics Polska**")
 st.write("03/2017 - 03/2023")
-st.write(
-    """
+st.write("""
 - Developed and maintained automated test cases for mobile network protocol tests on Android devices (Python, Git, Jira, Linux, Android Comms Test Suite)
 - Backend development of CRUD web application for test management (Python, Django, Jira, Git, Bitbucket)
 - Manual testing of Android mobile phones, tablets, and wearables
 - NAS protocol testing in mobile and stationary NR/LTE/WCDMA/GSM environments
 - Onsite IMS (VoLTE, VoWiFi, RCS) testing in 30+ European countries
 - Frequent business travel (50% worktime)
-    """
-)
+    """)
 
 # --- JOB 3
-st.write('\n')
+st.write("\n")
 st.write("🚧", "**Protocol Test Engineer | Samsung Electronics Polska**")
 st.write("05/2010 - 03/2017")
-st.write(
-    """
+st.write("""
 - Conducted mobile software tests according to procedures
 - Field, interoperability, and network operator acceptance tests
 - Reported test results and registered problems
 - Improved test procedures and processes
 - Frequent business travel (50% worktime)
-    """
-)
+    """)
 
 # --- JOB 4
-st.write('\n')
+st.write("\n")
 st.write("🚧", "**Test Team Lead | Samsung Electronics Polska**")
 st.write("12/2007 - 05/2010")
-st.write(
-    """
+st.write("""
 - Managed a team of 15-20 testers
 - Created test plans and reports
 - Presented and shared results with management
 - Cooperated with developers for quality assurance and bug fixing
-    """
-)
+    """)
 
 # --- JOB 5
-st.write('\n')
+st.write("\n")
 st.write("🚧", "**Software Tester | Samsung Electronics Polska**")
 st.write("08/2007 - 12/2007")
-st.write(
-    """
+st.write("""
 - Created and executed manual test cases (Test Forte, Anytest, MS Excel)
 - Performed feature testing: SMS, MMS, Voice/Video call, Bluetooth, Wi-Fi
 - Tested mobile phones based on Symbian, Windows Mobile, SHP
-    """
-)
+    """)
