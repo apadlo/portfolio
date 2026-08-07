@@ -14,10 +14,23 @@ jobs:
     steps:
       - name: Ping Streamlit app
         run: |
-          status_code=$(curl --silent --show-error --output /dev/null --write-out "%{http_code}" --max-time 60 https://apadlo.streamlit.app/)
+          cookie_jar=$(mktemp)
+          status_code=$(curl \
+            --silent \
+            --show-error \
+            --location \
+            --cookie "${cookie_jar}" \
+            --cookie-jar "${cookie_jar}" \
+            --user-agent "Mozilla/5.0" \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            --max-time 60 \
+            https://apadlo.streamlit.app/)
+          rm -f "${cookie_jar}"
+
           echo "Streamlit returned HTTP ${status_code}"
 
-          if [[ "${status_code}" == 2* || "${status_code}" == 3* ]]; then
+          if [[ "${status_code}" == 2* ]]; then
             exit 0
           fi
 
