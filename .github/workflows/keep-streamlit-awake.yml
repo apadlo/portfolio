@@ -44,16 +44,33 @@ jobs:
 
               console.log(`Initial HTTP status: ${response?.status() ?? 'unknown'}`);
 
-              const wakeText = page.getByText(/yes, get this app back up/i);
+              for (let attempt = 1; attempt <= 4; attempt += 1) {
+                const bodyText = await page.locator('body').innerText({ timeout: 10_000 });
 
-              if (await wakeText.isVisible({ timeout: 15_000 }).catch(() => false)) {
-                console.log('Streamlit sleep screen detected; clicking wake control.');
-                await wakeText.click({ force: true });
+                if (/Andrzej Pad.o|Test Development Engineer/i.test(bodyText)) {
+                  console.log(`Streamlit app content loaded on attempt ${attempt}.`);
+                  break;
+                }
+
+                if (/this app has gone to sleep/i.test(bodyText)) {
+                  console.log(`Streamlit sleep screen detected on attempt ${attempt}; clicking wake control.`);
+
+                  const clicked = await page.evaluate(() => {
+                    const elements = Array.from(document.querySelectorAll('button, a, div, span'));
+                    const target = elements.find((element) =>
+                      /yes,\s*get this app back up/i.test(element.textContent || ''),
+                    );
+                    const clickable = target?.closest('button, a, [role="button"]') || target;
+                    clickable?.click();
+                    clickable?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+                    return Boolean(clickable);
+                  });
+
+                  console.log(`Wake click dispatched: ${clicked}`);
+                }
+
+                await page.waitForTimeout(60_000);
               }
-
-              await page.getByText(/Andrzej Padlo|Andrzej Pad.o|Test Development Engineer/i)
-                .first()
-                .waitFor({ timeout: 240_000 });
 
               const title = await page.title();
               const bodyText = await page.locator('body').innerText({ timeout: 10_000 });
