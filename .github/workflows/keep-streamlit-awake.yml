@@ -55,18 +55,35 @@ jobs:
                 if (/this app has gone to sleep/i.test(bodyText)) {
                   console.log(`Streamlit sleep screen detected on attempt ${attempt}; clicking wake control.`);
 
-                  const clicked = await page.evaluate(() => {
-                    const elements = Array.from(document.querySelectorAll('button, a, div, span'));
-                    const target = elements.find((element) =>
-                      /yes,\s*get this app back up/i.test(element.textContent || ''),
-                    );
-                    const clickable = target?.closest('button, a, [role="button"]') || target;
-                    clickable?.click();
-                    clickable?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-                    return Boolean(clickable);
+                  const wakeBox = await page.evaluate(() => {
+                    const candidates = Array.from(document.querySelectorAll('*'))
+                      .filter((element) => /yes,\s*get this app back up/i.test(element.textContent || ''))
+                      .map((element) => {
+                        const rect = element.getBoundingClientRect();
+                        return {
+                          tagName: element.tagName,
+                          text: (element.textContent || '').trim(),
+                          x: rect.x,
+                          y: rect.y,
+                          width: rect.width,
+                          height: rect.height,
+                          area: rect.width * rect.height,
+                        };
+                      })
+                      .filter((candidate) => candidate.width > 0 && candidate.height > 0)
+                      .sort((a, b) => a.area - b.area);
+
+                    return candidates[0] || null;
                   });
 
-                  console.log(`Wake click dispatched: ${clicked}`);
+                  console.log(`Wake target: ${JSON.stringify(wakeBox)}`);
+
+                  if (wakeBox) {
+                    await page.mouse.click(
+                      wakeBox.x + wakeBox.width / 2,
+                      wakeBox.y + wakeBox.height / 2,
+                    );
+                  }
                 }
 
                 await page.waitForTimeout(60_000);
