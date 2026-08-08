@@ -2,7 +2,7 @@ name: Keep Streamlit Awake
 
 on:
   schedule:
-    - cron: "0 */8 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,27 +11,65 @@ permissions:
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Ping Streamlit app
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+
+      - name: Install Playwright
         run: |
-          cookie_jar=$(mktemp)
-          status_code=$(curl \
-            --silent \
-            --show-error \
-            --location \
-            --cookie "${cookie_jar}" \
-            --cookie-jar "${cookie_jar}" \
-            --user-agent "Mozilla/5.0" \
-            --output /dev/null \
-            --write-out "%{http_code}" \
-            --max-time 60 \
-            https://apadlo.streamlit.app/)
-          rm -f "${cookie_jar}"
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
 
-          echo "Streamlit returned HTTP ${status_code}"
+      - name: Open Streamlit app in a browser
+        run: |
+          node <<'JS'
+          const { chromium } = require('playwright');
 
-          if [[ "${status_code}" == 2* ]]; then
-            exit 0
-          fi
+          (async () => {
+            const appUrl = 'https://apadlo.streamlit.app/';
+            const browser = await chromium.launch();
+            const page = await browser.newPage({
+              userAgent:
+                'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 ' +
+                '(KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+            });
 
-          exit 1
+            try {
+              console.log(`Opening ${appUrl}`);
+              const response = await page.goto(appUrl, {
+                waitUntil: 'domcontentloaded',
+                timeout: 120_000,
+              });
+
+              console.log(`Initial HTTP status: ${response?.status() ?? 'unknown'}`);
+
+              const wakeButton = page.getByRole('button', {
+                name: /get this app back up|wake/i,
+              });
+
+              if (await wakeButton.isVisible({ timeout: 15_000 }).catch(() => false)) {
+                console.log('Streamlit sleep screen detected; clicking wake button.');
+                await wakeButton.click();
+              }
+
+              await page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => {});
+              await page.waitForTimeout(45_000);
+
+              const title = await page.title();
+              const bodyText = await page.locator('body').innerText({ timeout: 10_000 });
+
+              console.log(`Final page title: ${title}`);
+              console.log(`Visible text sample: ${bodyText.slice(0, 300).replace(/\s+/g, ' ')}`);
+
+              if (/this app has gone to sleep/i.test(bodyText)) {
+                throw new Error('Streamlit app was still asleep after the browser visit.');
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch((error) => {
+            console.error(error);
+            process.exit(1);
+          });
+          JS
